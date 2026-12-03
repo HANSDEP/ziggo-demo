@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoë · klantenservice (demo voor VodafoneZiggo)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#F48C00;--orange-dark:#c96f00;--ink:#1f1f1f;--line:#e6e6e6;--muted:#666;--soft:#fff6ea}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif}
+  button{font-family:inherit}
+
+  .demobar{position:sticky;top:0;z-index:30;background:#111;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
+  .demobar b{color:#ffb34d}
+  .demobar .ghost{margin-left:auto;background:#fff;color:#111;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+
+  header{display:flex;align-items:center;gap:28px;padding:16px 32px;border-bottom:1px solid var(--line)}
+  .logo{font-weight:900;font-size:30px;color:var(--orange);letter-spacing:-.5px}
+  nav{display:flex;gap:22px;font-weight:700;font-size:15px;color:#333}
+  .mijn{margin-left:auto;font-weight:700;font-size:14px;color:#333}
+
+  .hero{background:var(--orange);color:#fff;padding:52px 32px 60px;position:relative;overflow:hidden}
+  .hero-inner{max-width:1080px;margin:0 auto}
+  .hero img{position:absolute;right:max(16px,calc(50% - 560px));bottom:-40px;height:360px;pointer-events:none}
+  @media (max-width:900px){.hero img{display:none}}
+  .hero h1{font-weight:900;font-size:clamp(30px,5vw,46px);margin:0 0 12px;line-height:1.1}
+  .hero p{font-size:19px;max-width:540px;margin:0 0 28px;line-height:1.45}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .cta button{border:0;border-radius:999px;padding:14px 24px;font-weight:900;font-size:16px;cursor:pointer}
+  .cta .primary{background:#fff;color:var(--orange-dark)}
+  .cta .secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+  section{max-width:1080px;margin:40px auto;padding:0 32px}
+  h2{font-size:26px;font-weight:900;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px;line-height:1.45}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .klant{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px;font-size:14px}
+  .klant b{font-size:16px}
+  .klant .code{font-weight:900;color:var(--orange-dark)}
+  .klant .sit{color:var(--muted);line-height:1.4}
+  .klant q{font-style:italic;line-height:1.4}
+  .klant .then{color:var(--muted);font-size:13px;line-height:1.4}
+  .klant button{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;background:var(--soft);color:var(--orange-dark);font-weight:900;padding:9px 14px;cursor:pointer}
+  .klant button:hover{background:#ffe6c2}
+  .tip{background:var(--soft);border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.5;color:#444}
+  footer{border-top:1px solid var(--line);padding:22px 32px;color:var(--muted);font-size:13px;text-align:center}
+
+  .phone-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.45);display:none;align-items:center;justify-content:center;padding:16px}
+  .phone-backdrop.open{display:flex}
+  .phone{position:relative;width:min(360px,100%);height:min(620px,calc(100vh - 32px));border-radius:34px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.45);border:8px solid #222}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .phone-close{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <span><b>Demo</b> · Zoë, digitale collega van de klantenservice. Fictieve klanten, snelheden en prijzen. Niet de echte Ziggo-website.</span>
+  <button class="ghost" id="reset">Opnieuw beginnen</button>
+</div>
+
+<header>
+  <div class="logo">ziggo</div>
+  <nav><span>Internet</span><span>TV</span><span>Mobiel</span><span>Alles-in-1</span><span>Service</span></nav>
+  <span class="mijn">Mijn Ziggo</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Hoi, ik ben Zoë.<br>Waarmee kan ik je helpen?</h1>
+    <p>Check welke snelheid er op je adres kan, los een storing op of vraag waarom je rekening anders is. Typ je vraag of bel me gewoon.</p>
+    <div class="cta">
+      <button class="primary" id="open-chat">Chat met Zoë</button>
+      <button class="secondary" id="call">Bel Zoë</button>
+    </div>
+  </div>
+  <img src="zoe.png" alt="">
+</div>
+
+<section>
+  <h2>Probeer het met een van deze klanten</h2>
+  <p class="sub">Kopieer de vraag en plak hem in de chat, of zeg hem aan de telefoon. Zoë zoekt de klant op met postcode en huisnummer.</p>
+  <div class="cards">
+    <div class="klant">
+      <b>Lisa Verhoeven</b><span class="code">3523 AB 15, Utrecht</span>
+      <span class="sit">Internet 500 Mbit/s + TV. Werkt thuis, twee gamende tieners.</span>
+      <q>Kan ik sneller internet krijgen? Het is 's avonds traag.</q>
+      <span class="then">Daarna: "doe maar 1 Gbit" en Zoë zet het om.</span>
+      <button data-copy="Kan ik sneller internet krijgen? Het is 's avonds traag bij ons. Mijn postcode en huisnummer: 3523 AB 15.">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Thomas de Wit</b><span class="code">7511 JB 22, Enschede</span>
+      <span class="sit">Internet 200 Mbit/s. Zzp'er, werkt vanuit huis.</span>
+      <q>Mijn internet en tv doen het sinds vanochtend niet meer.</q>
+      <span class="then">Er is een storing in zijn wijk.</span>
+      <button data-copy="Mijn internet en tv doen het sinds vanochtend niet meer. Mijn postcode en huisnummer: 7511 JB 22.">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Noor Yilmaz</b><span class="code">2671 CK 9, Naaldwijk</span>
+      <span class="sit">Alles-in-1: internet, TV en Vodafone mobiel. Was begin november in Turkije.</span>
+      <q>Waarom is mijn rekening deze maand ruim 30 euro hoger?</q>
+      <span class="then">Zoë legt de opbouw van het verschil uit.</span>
+      <button data-copy="Waarom is mijn rekening deze maand ruim 30 euro hoger dan normaal? Mijn postcode en huisnummer: 2671 CK 9.">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Nog geen klant</b><span class="code">4331 AB 12, Middelburg</span>
+      <span class="sit">Gaat verhuizen en wil weten wat er op het nieuwe adres kan.</span>
+      <q>Ik verhuis naar 4331 AB 12. Welke snelheid kan daar?</q>
+      <span class="then">Postcodecheck, inclusief glasvezel.</span>
+      <button data-copy="Ik verhuis naar 4331 AB 12 in Middelburg. Welke internetsnelheid kan ik daar krijgen?">Kopieer vraag</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tip"><b>Aan de telefoon</b>: noem de postcode cijfer voor cijfer ("drie vijf twee drie, A B, vijftien"). Verstaat Zoë hem verkeerd, dan leest ze terug wat ze hoorde en vraagt ze of het klopt.</div>
+</section>
+
+<footer>Demo van Neople. Alle klanten, adressen, snelheden en prijzen zijn verzonnen.</footer>
+
+<div class="phone-backdrop" id="phone" aria-hidden="true">
+  <div class="phone" role="dialog" aria-label="Bellen met Zoë">
+    <button class="phone-close" id="phone-close" aria-label="Ophangen">×</button>
+    <iframe id="phone-frame" title="Bellen met Zoë" allow="microphone; autoplay; camera"></iframe>
+  </div>
+</div>
+
+<script>
+  var KEY = 'wk_U0ctd0Prym4GZjuL8qW_nQ';
+  var BASE = 'https://chat.endpoints.neople-chat.cloud.goog';
+
+  // ?nieuw=1 starts over: forget the widget's chat.
+  (function () {
+    var u = new URL(location.href);
+    if (u.searchParams.get('nieuw') === '1') {
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('nc') === 0) localStorage.removeItem(k); }); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+      u.searchParams.delete('nieuw');
+      history.replaceState(null, '', u);
+    }
+  })();
+  window.NeopleChat = window.NeopleChat || { q: [] };
+  ['open','close','toggle','identify','setContext','on','shutdown'].forEach(function (m) {
+    if (!window.NeopleChat[m]) window.NeopleChat[m] = function () { window.NeopleChat.q.push([m].concat([].slice.call(arguments))); };
+  });
+</script>
+<script src="https://chat.endpoints.neople-chat.cloud.goog/v1/widget.js" data-widget="wk_U0ctd0Prym4GZjuL8qW_nQ" data-language="nl" async></script>
+<script>
+  document.getElementById('reset').onclick = function () {
+    try { window.NeopleChat.shutdown(); } catch (e) {}
+    setTimeout(function () { var u = new URL(location.href); u.searchParams.set('nieuw', '1'); location.assign(u); }, 300);
+  };
+  document.getElementById('open-chat').onclick = function () { window.NeopleChat.open(); };
+  var phone = document.getElementById('phone'), frame = document.getElementById('phone-frame');
+  document.getElementById('call').onclick = function () {
+    try { window.NeopleChat.close(); } catch (e) {}
+    frame.src = BASE + '/p/' + KEY + '?lang=nl&autostart=1';
+    phone.classList.add('open'); phone.setAttribute('aria-hidden', 'false');
+  };
+  function hangUp() { frame.src = 'about:blank'; phone.classList.remove('open'); phone.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('phone-close').onclick = hangUp;
+  phone.addEventListener('click', function (e) { if (e.target === phone) hangUp(); });
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () {
+    var t = b.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Gekopieerd, plak in de chat'; }, function () { prompt('Kopieer deze vraag:', t); });
+    setTimeout(function () { b.textContent = 'Kopieer vraag'; }, 2500);
+  }; });
+</script>
+</body>
+</html>
