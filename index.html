@@ -20,14 +20,12 @@
   .demobar .ghost{margin-left:auto;background:#fff;color:#111;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
 
   header{display:flex;align-items:center;gap:28px;padding:16px 32px;border-bottom:1px solid var(--line)}
-  .logo{font-weight:900;font-size:30px;color:var(--orange);letter-spacing:-.5px}
+  .logo{height:34px;width:auto;display:block}
   nav{display:flex;gap:22px;font-weight:700;font-size:15px;color:#333}
   .mijn{margin-left:auto;font-weight:700;font-size:14px;color:#333}
 
   .hero{background:var(--orange);color:#fff;padding:52px 32px 60px;position:relative;overflow:hidden}
   .hero-inner{max-width:1080px;margin:0 auto}
-  .hero img{position:absolute;right:max(16px,calc(50% - 560px));bottom:-40px;height:360px;pointer-events:none}
-  @media (max-width:900px){.hero img{display:none}}
   .hero h1{font-weight:900;font-size:clamp(30px,5vw,46px);margin:0 0 12px;line-height:1.1}
   .hero p{font-size:19px;max-width:540px;margin:0 0 28px;line-height:1.45}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -65,7 +63,7 @@
 </div>
 
 <header>
-  <div class="logo">ziggo</div>
+  <img class="logo" src="ziggo-logo.svg" alt="Ziggo">
   <nav><span>Internet</span><span>TV</span><span>Mobiel</span><span>Alles-in-1</span><span>Service</span></nav>
   <span class="mijn">Mijn Ziggo</span>
 </header>
@@ -79,7 +77,6 @@
       <button class="secondary" id="call">Bel Zoë</button>
     </div>
   </div>
-  <img src="zoe.png" alt="">
 </div>
 
 <section>
